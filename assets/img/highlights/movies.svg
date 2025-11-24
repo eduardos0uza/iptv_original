@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <rect width="360" height="220" rx="16" fill="#0b0f1d"/>
+  <rect x="24" y="24" width="312" height="140" rx="12" fill="#14182b"/>
+  <rect x="24" y="172" width="60" height="12" rx="6" fill="#22c55e"/>
+  <rect x="92" y="172" width="60" height="12" rx="6" fill="#00e676"/>
+  <rect x="160" y="172" width="60" height="12" rx="6" fill="#4f7cff"/>
+  <text x="36" y="100" font-family="Poppins, Arial" font-size="26" font-weight="700" fill="#e8ecf1">Filmes & Séries</text>
+</svg>

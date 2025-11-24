@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+  <rect width="320" height="220" rx="16" fill="#0b0f1d"/>
+  <rect x="24" y="24" width="272" height="140" rx="12" fill="#14182b"/>
+  <text x="40" y="100" font-family="Poppins, Arial" font-size="20" font-weight="700" fill="#e8ecf1">Solicitar teste</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <rect width="360" height="220" rx="16" fill="#0b0f1d"/>
+  <rect x="24" y="24" width="312" height="140" rx="12" fill="#14182b"/>
+  <text x="32" y="110" font-family="Poppins, Arial" font-size="24" font-weight="700" fill="#e8ecf1">Acessível</text>
+  <rect x="24" y="172" width="80" height="12" rx="6" fill="#22c55e"/>
+</svg>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | HidenIPTV</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/admin/styles.css">
+  <script src="/assets/js/chart.umd.v4.4.0.min.js"></script>
+</head>
+<body>
+  <header class="header header--modern">
+    <div class="container header__wrap">
+      <a class="brand brand--glow" href="/index.html" aria-label="Página inicial">
+        <img src="/assets/img/logo.svg" alt="IPTV Brasil" height="28">
+        <span>Admin</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav__menu" id="menu">
+          <li><a href="/index.html#apps">Apps</a></li>
+          <li><a href="/index.html#teste">Teste IPTV</a></li>
+          <li><a href="/index.html#tvbox">TV Box</a></li>
+        </ul>
+      </nav>
+      <div class="admin__user" id="adminUser"></div>
+      <button class="btn btn--primary btn--glow" id="logoutBtn" hidden>Sair</button>
+    </div>
+  </header>
+
+    <section class="article" id="authSection">
+      <div class="container">
+        <div class="grid grid--2">
+          <div class="card" id="registerCard" hidden>
+            <h2>Criar Admin</h2>
+            <form id="registerForm" class="form__grid">
+              <label class="form__field form__field--full">Usuário<input type="text" name="username" required></label>
+              <label class="form__field form__field--full">Email<input type="email" name="email"></label>
+              <label class="form__field form__field--full">Senha<input type="password" name="password" required></label>
+              <button type="submit" class="btn btn--primary">Criar</button>
+              <div class="auth__status" id="registerStatus"></div>
+            </form>
+          </div>
+          <div class="card" id="loginCard" hidden>
+            <h2>Entrar</h2>
+            <form id="loginForm" class="form__grid">
+              <label class="form__field form__field--full">Usuário<input type="text" name="username" required></label>
+              <label class="form__field form__field--full">Senha<input type="password" name="password" required></label>
+              <button type="submit" class="btn btn--primary">Entrar</button>
+              <div class="auth__status" id="loginStatus"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="dashboard" hidden>
+      <div class="container">
+        <div class="card">
+      <div class="filters">
+        <input type="date" id="fromDate">
+        <input type="date" id="toDate">
+        <input type="text" id="filterButton" placeholder="button_id">
+        <input type="text" id="filterPageUrl" placeholder="page_url">
+        <input type="text" id="filterCampaign" placeholder="campanha">
+        <input type="text" id="filterUserId" placeholder="user_id">
+        <button id="applyFilters" class="btn btn--primary">Aplicar</button>
+        <button id="exportCsv" class="btn btn--ghost">Exportar CSV</button>
+      </div>
+      <div class="grid grid--4" style="margin-top:12px">
+        <div class="card"><h4>Total de cliques</h4><div id="kpiClicks" class="kpi">0</div></div>
+        <div class="card"><h4>Total de usuários</h4><div id="kpiUsers" class="kpi">0</div></div>
+        <div class="card"><h4>Total de compras</h4><div id="kpiPurchases" class="kpi">0</div></div>
+        <div class="card"><h4>Assinaturas ativas</h4><div id="kpiActive" class="kpi">0</div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Controles do Site (tempo real)</h3>
+        <form id="siteControlForm" class="form__grid">
+          <label class="form__field">Ação
+            <select name="action">
+              <option value="update_text">Atualizar texto</option>
+              <option value="toggle_visibility">Mostrar/ocultar</option>
+              <option value="set_attr">Definir atributos</option>
+            </select>
+          </label>
+          <label class="form__field form__field--full">Seletor CSS<input type="text" name="selector" placeholder=".hero__title" required></label>
+          <label class="form__field form__field--full">Valor<input type="text" name="value" placeholder="Novo texto (ou true/false)"></label>
+          <label class="form__field form__field--full">Atributos (JSON)<input type="text" name="attrs" placeholder='{"href":"#planos"}'></label>
+          <button type="submit" class="btn btn--primary">Enviar</button>
+          <div id="siteControlStatus" class="auth__status"></div>
+        </form>
+        <div class="form__grid" style="margin-top:10px">
+          <button class="btn btn--ghost" id="quickHeroTitle">Hero: título curto</button>
+          <button class="btn btn--ghost" id="quickHeaderCta">Header: CTA “Teste Grátis”</button>
+          <button class="btn btn--ghost" id="toggleBlog">Toggle seção Blog</button>
+        </div>
+      </div>
+        </div>
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Resumo</h3>
+            <div class="metrics">
+              <div class="metric"><span class="metric__label">Cliques</span><span id="mTotalClicks" class="metric__value">0</span></div>
+              <div class="metric"><span class="metric__label">Usuários</span><span id="mTotalUsers" class="metric__value">0</span></div>
+              <div class="metric"><span class="metric__label">Compras</span><span id="mTotalPurchases" class="metric__value">0</span></div>
+              <div class="metric"><span class="metric__label">Assinaturas ativas</span><span id="mActiveSubs" class="metric__value">0</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Cliques por botão</h3>
+            <canvas id="buttonsChart"></canvas>
+          </div>
+          <div class="card">
+            <h3>Cliques por dia</h3>
+            <canvas id="dailyChart"></canvas>
+          </div>
+          <div class="card">
+            <h3>Produtos mais vendidos</h3>
+            <canvas id="productsChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="card events-card">
+          <div class="card__head" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <h3>Eventos</h3>
+            <button id="toggleEventsView" class="btn btn--ghost" aria-expanded="false">Expandir</button>
+          </div>
+          <div class="form__grid" style="margin-bottom:12px">
+            <label class="form__field">
+              Buscar
+              <input type="text" id="searchEvents" placeholder="Botão, página, campanha, UA...">
+            </label>
+            <label class="form__field">
+              Resultados por página
+              <select id="limitSelect">
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </label>
+            
+          </div>
+          <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>ID</th>
+                <th>Página</th>
+                <th>Campanha</th>
+                <th>Usuário</th>
+                <th>Hora</th>
+                <th>Dispositivo</th>
+                <th>Idioma</th>
+                <th>Referrer</th>
+                <th>Viewport</th>
+                <th>UA</th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+          </div>
+          <div class="pagination">
+            <button id="prevPage" class="btn">Anterior</button>
+            <span id="pageInfo"></span>
+            <button id="nextPage" class="btn">Próxima</button>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Usuários</h3>
+            <form id="createUserForm" class="form__grid">
+              <label class="form__field form__field--full">Usuário<input type="text" name="username" required></label>
+              <label class="form__field form__field--full">Email<input type="email" name="email"></label>
+              <label class="form__field">Senha<input type="password" name="password" required></label>
+              <label class="form__field">Data da compra<input type="date" name="purchase_date"></label>
+              <label class="form__field">Próxima cobrança<input type="date" name="next_charge_date"></label>
+              <label class="form__field">Função
+                <select name="role">
+                  <option value="admin">Admin</option>
+                  <option value="viewer">Leitor</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn--primary">Adicionar Usuário</button>
+              <div id="createUserStatus" class="auth__status"></div>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Lista de Usuários</h3>
+            <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Email</th>
+                  <th>Função</th>
+                  <th>Compra</th>
+                  <th>Criado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Clientes</h3>
+            <form id="createClientForm" class="form__grid">
+              <label class="form__field form__field--full">Nome<input type="text" name="name" required></label>
+              <label class="form__field">Email<input type="email" name="email" required></label>
+              <label class="form__field">Telefone<input type="text" name="phone"></label>
+              <label class="form__field">Plano
+                <select name="plan">
+                  <option value="mensal">Mensal</option>
+                  <option value="trimestral">Trimestral</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </label>
+              <label class="form__field">Data da compra<input type="date" name="purchase_date"></label>
+              <label class="form__field">Próxima cobrança<input type="date" name="next_charge_date"></label>
+              <label class="form__field">Status
+                <select name="status">
+                  <option value="ativo">Ativo</option>
+                  <option value="pendente">Pendente</option>
+                  <option value="cancelado">Cancelado</option>
+                </select>
+              </label>
+              <label class="form__field form__field--full">Observações<textarea name="notes"></textarea></label>
+              <button type="submit" class="btn btn--primary">Adicionar Cliente</button>
+              <div id="createClientStatus" class="auth__status"></div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3>Lista de Clientes</h3>
+              <div class="form__grid">
+                <label class="form__field">Buscar<input type="text" id="searchClients" placeholder="nome, email, telefone"></label>
+                <button id="exportClientsCsv" class="btn btn--ghost">Exportar CSV</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Plano</th>
+                    <th>Status</th>
+                    <th>Compra</th>
+                    <th>Próxima cobrança</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div class="footer__brand">IPTV Brasil</div>
+      <div class="footer__links">
+        <a href="/index.html#planos">Planos</a>
+        <a href="/index.html#faq">FAQ</a>
+        <a href="/index.html#contato">Contato</a>
+      </div>
+      <div class="footer__legal">© 2025 IPTV Brasil. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js"></script>
+  <script src="/admin/app.js"></script>
+</body>
+</html>

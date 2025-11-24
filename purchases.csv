@@ -1,0 +1,2 @@
+id,client_name,client_email,amount,currency,status,purchase_date,next_charge_date,campaign
+1,"Teste","teste@exemplo.com",29.9,"BRL","paid","2025-11-01","2025-12-01","campanha-teste"
